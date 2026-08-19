@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>字帖 · Quaderno di cinese</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="字帖">
+<meta name="theme-color" content="#FFF8EC">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<style>
+:root{
+  --sky:#3BA3F0; --mint:#35CFCF; --lime:#43C46A; --sun:#FFC93C;
+  --tang:#FF8A3D; --coral:#E8453C; --bubble:#FF6FA5; --grape:#8B5CF6;
+  --paper:#FFF8EC; --card:#FFFFFF; --ink:#23212B; --mut:#6E6A7A; --line:#E4DED2;
+  --cinnabar:#C0392B;
+  --kid:"Chalkboard SE","Marker Felt","Comic Sans MS",system-ui,sans-serif;
+  --ui:"Avenir Next","Avenir",-apple-system,system-ui,sans-serif;
+  --cn:"Yuanti SC","Songti SC","Noto Serif CJK SC",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --pop:4px 4px 0 rgba(35,33,43,.15);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(700px 420px at 8% -6%,rgba(59,163,240,.18),transparent 62%),
+    radial-gradient(620px 380px at 96% 4%,rgba(255,111,165,.18),transparent 60%),
+    radial-gradient(700px 460px at 50% 108%,rgba(67,196,106,.16),transparent 62%),
+    var(--paper);
+  color:var(--ink);font-family:var(--ui);
+  -webkit-user-select:none;user-select:none;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button{font-family:var(--ui);cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 30px;padding-top:calc(14px + env(safe-area-inset-top))}
+.hide{display:none!important}
+
+/* ---------- pezzi comuni ---------- */
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:var(--pop);padding:16px}
+.btn{
+  border:3px solid var(--ink);background:var(--card);border-radius:14px;padding:10px 15px;
+  font-size:14px;font-weight:600;box-shadow:3px 3px 0 rgba(35,33,43,.18);
+  transition:transform .08s, box-shadow .08s;
+}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.btn.sky{background:var(--sky);color:#fff}.btn.lime{background:var(--lime);color:#fff}
+.btn.sun{background:var(--sun)}.btn.grape{background:var(--grape);color:#fff}
+.btn.coral{background:var(--coral);color:#fff}.btn.mint{background:var(--mint);color:#fff}
+.btn.big{font-size:17px;padding:14px 20px;border-radius:18px}
+.btn:disabled{opacity:.4}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.chip{border:2.5px solid var(--ink);background:var(--card);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--paper)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.banner{border:3px dashed var(--tang);background:#FFF3E0;border-radius:16px;padding:11px 14px;font-size:13px;margin-bottom:12px;line-height:1.5}
+.banner b{color:var(--coral)}
+
+/* ---------- barra alta ---------- */
+header.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.logo{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:var(--cinnabar);color:#fff;
+  font-family:var(--cn);font-size:27px;line-height:44px;text-align:center;border:3px solid var(--ink);box-shadow:var(--pop)}
+.who{flex:1;min-width:0}
+.who h1{margin:0;font-family:var(--kid);font-size:20px;font-weight:400}
+.who p{margin:1px 0 0;font-size:12px;color:var(--mut)}
+.avatar{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);overflow:hidden;flex:0 0 44px;background:var(--sun)}
+.avatar svg,.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+
+/* ---------- schermata profili ---------- */
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:600px){.plist{grid-template-columns:1fr}}
+.pcard{text-align:center;padding:20px 16px}
+.pcard .avatar{width:104px;height:104px;flex-basis:104px;margin:0 auto 10px;border-width:4px}
+.pcard h2{margin:0;font-family:var(--cn);font-size:30px}
+.pcard .sub{margin:2px 0 12px;font-size:13px;color:var(--mut)}
+.pcard.ding{background:linear-gradient(180deg,#EAF4FF,#fff)}
+.pcard.anji{background:linear-gradient(180deg,#FFEDF5,#fff)}
+.mini{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--mut);margin-bottom:12px}
+.mini b{display:block;font-size:20px;color:var(--ink);font-family:var(--kid)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin-top:14px}
+.vs .side{padding:8px}
+.vs .n{font-family:var(--kid);font-size:34px;line-height:1}
+.vs .mid{font-family:var(--kid);font-size:15px;color:var(--mut)}
+.bar{height:14px;border:2.5px solid var(--ink);border-radius:9px;overflow:hidden;background:#fff;display:flex}
+.bar i{display:block;height:100%}
+
+/* ---------- gioco ---------- */
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
+@media (max-width:880px){.board{display:flex;flex-direction:column}.papercol{order:-1}}
+.task .cn{font-family:var(--cn);font-size:32px;line-height:1.5;letter-spacing:.06em;margin:0}
+.task .cn .ch{opacity:.3;transition:opacity .2s}
+.task .cn .ch.done{opacity:1;color:var(--lime)}
+.task .cn .ch.cur{opacity:1;color:var(--cinnabar);border-bottom:3px solid var(--cinnabar)}
+.task .cn .ch.punct{opacity:1;color:var(--mut)}
+.task .cn .ch.blank{color:transparent;border-bottom:3px solid var(--line)}
+.task .cn .ch.blank.cur{border-bottom:3px solid var(--cinnabar)}
+.task .py{margin:8px 0 0;font-size:16px;color:var(--sky);font-weight:600}
+.task .it{margin:5px 0 0;font-size:15px;color:var(--mut)}
+.task .src{margin:10px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.coach{margin-top:12px;border:3px solid var(--line);border-radius:16px;padding:10px 13px;min-height:70px;background:#FCFBF7}
+.coach.ok{border-color:var(--lime);background:#F2FCF5}
+.coach.no{border-color:var(--coral);background:#FFF4F3}
+.coach h4{margin:0;font-size:15px}
+.coach p{margin:4px 0 0;font-size:13.5px;color:var(--mut);line-height:1.5}
+.coach .kai{font-family:var(--cn);font-size:18px;color:var(--ink)}
+.strokelist{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.strokelist span{font-family:var(--cn);font-size:13px;padding:3px 8px;border-radius:8px;background:#F1EEE7;color:var(--mut);border:2px solid transparent}
+.strokelist span.done{background:#E4F8EA;color:#217a43}
+.strokelist span.cur{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+
+.papercol{display:flex;flex-direction:column;align-items:center;gap:10px}
+.strip{position:relative;background:#FFFDF7;border:4px solid var(--ink);border-radius:18px;
+  box-shadow:6px 6px 0 rgba(35,33,43,.16);touch-action:none;padding:9px}
+.strip.shake{animation:shake .3s}
+.cells{display:flex;flex-wrap:wrap;gap:0}
+.cell{position:relative;border:1.5px solid #E3A79E;margin:-0.75px 0 0 -0.75px}
+.cell.cur{border-color:var(--cinnabar);border-width:2.5px;z-index:2;background:#FFFCF4}
+.cell.done{background:#FBFFFB}
+.cell .cg{position:absolute;top:0;left:0;pointer-events:none}
+.cell .cw{position:absolute;top:0;left:0}
+.cell .punct{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--cn);font-size:20px;color:var(--mut)}
+#ink2{position:absolute;top:0;left:0;pointer-events:none}
+#stamp2{position:absolute;top:0;left:0}
+.paper{position:relative;background:#FFFDF7;border:4px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 rgba(35,33,43,.16);touch-action:none;overflow:hidden}
+.paper.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.paper>*{position:absolute;top:0;left:0}
+.grid{pointer-events:none}
+#hw{position:absolute;top:0;left:0}
+#ink{pointer-events:none}
+.stamp{pointer-events:none;display:grid;place-items:center;width:100%;height:100%;opacity:0}
+.stamp.go{animation:stamp .8s cubic-bezier(.2,1.5,.4,1) forwards}
+.stamp i{font-family:var(--cn);font-style:normal;font-size:92px;color:var(--cinnabar);border:6px solid var(--cinnabar);border-radius:14px;padding:4px 14px 10px;transform:rotate(-8deg);opacity:.9}
+@keyframes stamp{0%{opacity:0;transform:scale(1.8)}45%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+.meter{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;color:var(--mut)}
+.dots{display:flex;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;background:#E4DED2;border:2px solid var(--line)}
+.dot.on{background:var(--lime);border-color:var(--lime)}
+.tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.hintart{width:104px;height:104px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:var(--pop);padding:5px}
+.hintart svg{display:block;width:100%;height:100%}
+.kidbar{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}
+.stickers{display:flex;gap:4px;flex-wrap:wrap;font-size:22px;line-height:1.2;margin-top:8px}
+
+/* ---------- carte mnemoniche ---------- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:11px}
+.tile{border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:var(--pop);padding:7px;text-align:center}
+.tile svg{display:block;width:100%;height:auto;aspect-ratio:1}
+.tile b{display:block;font-family:var(--cn);font-size:26px;margin-top:2px}
+.tile span{display:block;font-size:10.5px;color:var(--mut)}
+.tile:nth-child(6n+1){background:#EAF4FF}.tile:nth-child(6n+2){background:#FFF6E0}
+.tile:nth-child(6n+3){background:#FFEDF5}.tile:nth-child(6n+4){background:#EAFBF0}
+.tile:nth-child(6n+5){background:#F1ECFF}.tile:nth-child(6n){background:#E8FAFA}
+.cardview{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.cardview{grid-template-columns:1fr}}
+.artbox{border:3px solid var(--ink);border-radius:20px;background:#fff;padding:10px;position:relative}
+.artbox svg{display:block;width:100%;height:auto;aspect-ratio:1}
+.artbox .fade{position:absolute;inset:10px;transition:opacity .5s}
+#cvhw{width:100%;aspect-ratio:1;display:grid;place-items:center}
+
+/* ---------- memoria ---------- */
+table.weak{width:100%;border-collapse:collapse;font-size:13px}
+table.weak td{padding:6px 8px;border-bottom:2px solid #F1EEE7;color:var(--mut)}
+table.weak td:first-child{font-family:var(--cn);font-size:24px;color:var(--ink);width:1%}
+table.weak td.n{font-family:var(--mono);text-align:right;color:var(--coral);font-weight:700}
+dialog{border:4px solid var(--ink);background:var(--card);border-radius:22px;max-width:560px;width:calc(100% - 28px);padding:20px;box-shadow:8px 8px 0 rgba(35,33,43,.2)}
+dialog::backdrop{background:rgba(35,33,43,.55)}
+dialog h3{margin:0 0 6px;font-family:var(--kid);font-size:23px;font-weight:400}
+dialog ul{margin:0 0 14px;padding-left:20px;font-size:13.5px;color:var(--mut);line-height:1.75}
+dialog ul b{color:var(--ink)}
+dialog p{font-size:13.5px;line-height:1.6;color:var(--mut)}
+dialog ol{font-size:13.5px;line-height:1.8;color:var(--mut);padding-left:20px}
+.dlgrow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#cupbox{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:120}
+#cupbox .cup{font-size:120px;animation:cuppop .9s cubic-bezier(.2,1.6,.4,1) forwards;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25))}
+#cupbox .cuptxt{font-family:var(--kid);font-size:26px;color:var(--cinnabar);text-align:center;margin-top:6px;animation:cuppop 1s .12s backwards}
+@keyframes cuppop{0%{transform:scale(.2) rotate(-25deg);opacity:0}55%{transform:scale(1.15) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:99;overflow:hidden}
+.confetti i{position:absolute;font-size:26px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0);opacity:1}100%{transform:translateY(80vh) rotate(420deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="warn"></div>
+
+  <!-- ============ PROFILI ============ -->
+  <section id="scr-profili">
+    <header class="top">
+      <div class="logo">字</div>
+      <div class="who"><h1>Quaderno di cinese</h1><p id="vinfo">—</p></div>
+    </header>
+    <div class="plist" id="plist"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="b-adduser">+ Nuovo utente</button>
+      <button class="btn" id="b-syncset">Statistiche condivise</button>
+      <button class="btn sun" data-go="famiglia">Famiglia 家</button>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="lbl">Classifica di famiglia · oggi</p>
+      <div class="vs">
+        <div class="side"><div class="n" id="lb-d">0</div><div style="font-size:12px;color:var(--mut)">丁丁</div></div>
+        <div class="mid">caratteri<br>scritti</div>
+        <div class="side"><div class="n" id="lb-a">0</div><div style="font-size:12px;color:var(--mut)">安吉</div></div>
+      </div>
+      <div class="bar" style="margin-top:10px"><i id="bar-d" style="background:var(--sky);width:50%"></i><i id="bar-a" style="background:var(--bubble);width:50%"></i></div>
+      <p style="font-size:12.5px;color:var(--mut);margin:10px 0 0" id="lb-note"></p>
+      <p style="font-family:var(--mono);font-size:10.5px;margin:8px 0 0" id="syncline"></p>
+    </div>
+    <input type="file" id="photo" accept="image/*" class="hide">
+  </section>
+
+
+  <!-- ============ FAMIGLIA ============ -->
+  <section id="scr-famiglia" class="hide">
+    <header class="top">
+      <div class="logo">家</div>
+      <div class="who"><h1>Famiglia</h1><p id="fam-sub">—</p></div>
+    </header>
+    <div class="nav">
+      <button class="btn" data-go="profili">← Profili</button>
+      <button class="btn sky" id="fam-refresh">Aggiorna adesso</button>
+      <button class="btn" id="fam-set">Impostazioni server</button>
+    </div>
+    <div id="fam-body"></div>
+  </section>
+
+  <!-- ============ GIOCO ============ -->
+  <section id="scr-gioco" class="hide">
+    <header class="top">
+      <div class="logo">字</div>
+      <div class="who"><h1 id="g-name">丁丁</h1><p id="g-deck">—</p></div>
+      <div class="avatar" id="g-av"></div>
+    </header>
+    <div class="nav">
+      <button class="btn" data-go="profili">↔ Profili</button>
+      <button class="btn sun" data-go="carte">Carte 图</button>
+      <button class="btn" data-go="famiglia">Famiglia 家</button>
+      <button class="btn" data-go="memoria">Memoria</button>
+      <button class="btn" id="b-setup">Impostazioni</button>
+    </div>
+    <div class="board">
+      <div>
+        <section class="card task">
+          <p class="lbl" id="tasklbl">Da scrivere</p>
+          <p class="cn" id="cn"></p>
+          <div class="row" id="maskrow" style="margin-top:8px"><button class="btn" id="b-mask">Nascondi</button></div>
+          <p class="py" id="py"></p>
+          <p class="it" id="it"></p>
+          <p class="src" id="src"></p>
+          <div class="row" id="audiorow" style="margin-top:10px"></div>
+          <div class="coach" id="coach"><h4>Pronto.</h4><p>Scrivi nel quadrato con la Apple Pencil.</p></div>
+          <div class="strokelist" id="strokes"></div>
+        </section>
+        <section class="card" style="margin-top:12px">
+          <p class="lbl">Da ripassare</p>
+          <table class="weak"><tbody id="weak"></tbody></table>
+          <div class="stickers" id="stk"></div>
+          <p id="cups" style="font-family:var(--kid);font-size:15px;margin:8px 0 0"></p>
+        </section>
+      </div>
+      <div class="papercol">
+        <div class="strip hide" id="strip"><div class="cells" id="cells"></div><canvas id="ink2"></canvas><div class="stamp" id="stamp2"><i>正</i></div></div>
+        <div class="paper" id="paper">
+          <svg class="grid" id="grid" aria-hidden="true"></svg>
+          <div id="hw"></div>
+          <canvas id="ink"></canvas>
+          <div class="stamp" id="stamp"><i>正</i></div>
+        </div>
+        <div class="meter"><span id="scount">—</span></div>
+        <div class="hintart hide" id="hintart"></div>
+        <div class="tools" id="tools"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARTE ============ -->
+  <section id="scr-carte" class="hide">
+    <header class="top">
+      <div class="logo">图</div>
+      <div class="who"><h1>Carte per ricordare</h1><p>30 caratteri · toccane una</p></div>
+      <div class="avatar" id="c-av"></div>
+    </header>
+    <div class="nav"><button class="btn" data-go="gioco">← Scrivere</button><button class="btn" data-go="profili">↔ Profili</button></div>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <!-- ============ MEMORIA ============ -->
+  <section id="scr-memoria" class="hide">
+    <header class="top">
+      <div class="logo">忆</div>
+      <div class="who"><h1>Memoria</h1><p id="m-who">—</p></div>
+    </header>
+    <div class="nav"><button class="btn" data-go="gioco">← Scrivere</button><button class="btn" data-go="profili">↔ Profili</button></div>
+    <div class="card">
+      <p class="lbl">Totali di questo profilo</p>
+      <div class="mini" id="m-tot" style="justify-content:flex-start"></div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn lime" id="m-exp">Esporta su file</button>
+        <button class="btn sky" id="m-imp">Importa da file</button>
+        <button class="btn coral" id="m-clr">Cancella memoria</button>
+      </div>
+      <input type="file" id="impfile" accept="application/json,.json" class="hide">
+    </div>
+    <div class="card" style="margin-top:12px">
+      <p class="lbl">Tutti i caratteri sbagliati</p>
+      <table class="weak"><tbody id="m-weak"></tbody></table>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <p class="lbl">Voce cinese</p>
+      <p id="ttsinfo" style="font-size:13.5px;line-height:1.6;margin:0 0 10px;color:var(--mut)"></p>
+      <button class="btn" id="b-tts">Come installare la voce</button>
+      <button class="btn mint" id="b-test">Prova la voce</button>
+    </div>
+  </section>
+</div>
+
+<!-- dialoghi -->
+<dialog id="dlg-fine"><h3 id="f-t"></h3><p id="f-v" style="font-family:var(--cn);font-size:16px;color:var(--cinnabar);margin:0 0 12px"></p><ul id="f-l"></ul><div class="dlgrow"><button class="btn" id="f-again">Riscrivi</button><button class="btn lime" id="f-next">Avanti</button></div></dialog>
+<dialog id="dlg-carta"><h3 id="cv-t"></h3><div class="cardview"><div class="artbox"><div id="cv-art"></div><div class="fade" id="cv-strokes"></div></div><div><p id="cv-story" style="font-size:14px;line-height:1.6"></p><p id="cv-zh" style="font-family:var(--cn);font-size:20px;margin:8px 0 0"></p><div class="row" style="margin-top:12px" id="cv-tools"></div></div></div><div class="dlgrow" style="margin-top:14px"><button class="btn" id="cv-close">Chiudi</button><button class="btn sky" id="cv-write">Scrivilo ora</button></div></dialog>
+<dialog id="dlg-setup"><h3>Impostazioni</h3><div id="su-body"></div><div class="dlgrow" style="margin-top:12px"><button class="btn lime" id="su-close">Fatto</button></div></dialog>
+<dialog id="dlg-tts"><h3>Installare la voce cinese</h3><div id="tts-body"></div><div class="dlgrow"><button class="btn" id="tts-close">Chiudi</button></div></dialog>
+<dialog id="dlg-sync"><h3>Statistiche condivise</h3><div id="sy-body"></div><div class="dlgrow" style="margin-top:12px"><button class="btn" id="sy-off">Disattiva</button><button class="btn" id="sy-test">Prova</button><button class="btn lime" id="sy-save">Salva</button></div></dialog>
+<dialog id="dlg-user"><h3>Nuovo utente</h3><div id="us-body"></div><div class="dlgrow" style="margin-top:12px"><button class="btn" id="us-cancel">Annulla</button><button class="btn lime" id="us-add">Aggiungi</button></div></dialog>
+<dialog id="dlg-partita"><h3 id="pa-t">Fine partita</h3><div id="pa-body"></div><div class="dlgrow" style="margin-top:12px"><button class="btn lime" id="pa-close">Bravissima!</button></div></dialog>
+<dialog id="dlg-clr"><h3>Cancellare la memoria?</h3><p id="clr-txt"></p><div class="dlgrow"><button class="btn" id="clr-no">No, annulla</button><button class="btn coral" id="clr-yes">Sì, cancella</button></div></dialog>
+
+<div id="cupbox" class="hide"><div class="cup">🏆</div><div class="cuptxt" id="cuptxt"></div></div>
+<script src="./hanzi-writer.min.js"></script>
+<script src="./vocabolario.js"></script>
+<script src="./sync.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
